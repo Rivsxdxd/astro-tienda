@@ -1,0 +1,68 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+---
+
+<Layout titulo="Tienda Austro | Productos">
+  <section class="catalogo">
+    <div class="encabezado">
+      <span class="badge">Catálogo</span>
+      <h1>Nuestros productos</h1>
+      <p>{productos.length} productos elaborados en la región del Austro.</p>
+    </div>
+
+    <div class="grid">
+      {productos.map((p) => (
+        <ProductCard
+          nombre={p.nombre}
+          categoria={p.categoria}
+          precio={p.precio}
+          descripcion={p.descripcion}
+        />
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .catalogo {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .encabezado {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: #9e2a1c;
+    color: #ffffff;
+    border: 1px solid #c84b31;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+  }
+
+  h1 {
+    margin: 0 0 0.9rem;
+    color: #ffffff;
+    font-size: 2rem;
+  }
+
+  .encabezado p {
+    margin: 0;
+    color: #d6cdc5;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+</style>

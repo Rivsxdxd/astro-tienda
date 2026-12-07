@@ -1,0 +1,59 @@
+---
+const { nombre, categoria, precio, descripcion } = Astro.props;
+---
+
+<article class="tarjeta">
+  <span class="categoria">{categoria}</span>
+  <h3>{nombre}</h3>
+  <p>{descripcion}</p>
+  <strong>${precio.toFixed(2)}</strong>
+</article>
+
+<style>
+  .tarjeta {
+    background-color: #1c1917;
+    border: 1px solid #2e2925;
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-3px);
+    border-color: #c84b31;
+  }
+
+  .categoria {
+    align-self: flex-start;
+    background-color: #9e2a1c;
+    color: #ffffff;
+    border: 1px solid #c84b31;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0;
+    color: #b5aca4;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  strong {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: #ffffff;
+    font-size: 1.15rem;
+  }
+</style>

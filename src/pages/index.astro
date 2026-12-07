@@ -1,0 +1,77 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout titulo="Tienda Austro | Inicio">
+  <section class="hero">
+    <span class="badge">Hecho en el Austro</span>
+    <h1>Lo mejor del Austro, en tu casa</h1>
+    <p>Café, artesanías, miel, cerámica y textiles elaborados por productores locales.</p>
+    <a href="/productos" class="boton">Ver productos</a>
+  </section>
+
+  <section class="beneficios">
+    <Beneficio icono="🚚" titulo="Envíos en Cuenca" texto="Recibe tu pedido directamente en tu domicilio." />
+    <Beneficio icono="🧵" titulo="Hecho a mano" texto="Cada pieza es elaborada por artesanos de la región." />
+    <Beneficio icono="💳" titulo="Precios claros" texto="Precios en dólares con IVA incluido, sin sorpresas." />
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: #9e2a1c;
+    color: #ffffff;
+    border: 1px solid #c84b31;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin: 0 0 1rem;
+  }
+
+  .hero p {
+    color: #d6cdc5;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  .boton {
+    display: inline-block;
+    background-color: #9e2a1c;
+    color: #ffffff;
+    border: 1px solid #c84b31;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .boton:hover {
+    background-color: #c84b31;
+  }
+
+  .beneficios {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+</style>
